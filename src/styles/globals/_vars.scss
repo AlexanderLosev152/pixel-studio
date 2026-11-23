@@ -8,6 +8,9 @@
 	@include media($mobile) {
 		--section-p: 2rem;
 	}
+	@media (orientation: landscape) {
+		--section-p: 2rem;
+	}
 
 	/* Цвета */
 	--bg: #f6f7f9;
@@ -30,10 +33,11 @@
 	--fw-medium: 500;
 	--fw-semibold: 600;
 	--fw-bold: 700;
-	--fs-base: 17px;
-	--fs-md: 16px;
-	--fs-sm: 15px;
-	--fs-xs: 14px;
+
+	--fs-base: 1.0625rem;
+	--fs-md: 1rem;
+	--fs-sm: 0.93rem;
+	--fs-xs: 0.87rem;
 	box-sizing: border-box;
 	padding-top: env(safe-area-inset-top, 0px);
 	padding-bottom: env(safe-area-inset-bottom, 0px);

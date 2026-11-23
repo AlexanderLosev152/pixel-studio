@@ -8,6 +8,11 @@
 		align-items: center;
 		justify-content: space-between;
 	}
+	&__btn {
+		@include media($mobile) {
+			display: none;
+		}
+	}
 	&__menu {
 		display: flex;
 		align-items: center;

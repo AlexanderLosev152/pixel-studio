@@ -4,6 +4,11 @@ import { SHAPES, SITE_SHAPES, scatter } from './shapes';
 
 const SETS = { story: SHAPES, sites: SITE_SHAPES };
 
+const normalizeShapeIndex = (index: number, length: number) => {
+	if (!Number.isFinite(index) || length <= 0) return 0;
+	return ((Math.trunc(index) % length) + length) % length;
+};
+
 type ParticleMorphProps = {
 	className?: string;
 	/** Индекс фигуры (управляемый режим). Если не задан — фигуры меняются сами */
@@ -72,12 +77,14 @@ export const ParticleMorph = ({
 	motion = 'spin'
 }: ParticleMorphProps) => {
 	const hostRef = useRef<HTMLDivElement>(null);
-	const shapeRef = useRef(shape ?? 0);
+	const shapeRef = useRef(normalizeShapeIndex(shape ?? 0, SETS[set].length));
 	const controlled = shape !== undefined;
 
 	useEffect(() => {
-		if (shape !== undefined) shapeRef.current = shape;
-	}, [shape]);
+		if (shape !== undefined) {
+			shapeRef.current = normalizeShapeIndex(shape, SETS[set].length);
+		}
+	}, [shape, set]);
 
 	useEffect(() => {
 		const host = hostRef.current;
@@ -92,7 +99,8 @@ export const ParticleMorph = ({
 
 			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			const isSmall = window.innerWidth < 768;
-			const count = Math.round((isSmall ? 1800 : 3600) * density);
+			const safeDensity = Number.isFinite(density) ? Math.max(0.1, density) : 1;
+			const count = Math.max(1, Math.round((isSmall ? 1800 : 3600) * safeDensity));
 
 			let renderer: InstanceType<typeof THREE.WebGLRenderer>;
 			try {
@@ -112,7 +120,9 @@ export const ParticleMorph = ({
 
 			// --- Геометрия ---
 			const shapes = SETS[set].map((generate) => generate(count));
-			const current = reducedMotion ? shapes[shapeRef.current % shapes.length].slice() : scatter(count);
+			if (!shapes.length) return;
+			const initialShape = shapes[normalizeShapeIndex(shapeRef.current, shapes.length)];
+			const current = reducedMotion ? initialShape.slice() : scatter(count);
 			const randoms = new Float32Array(count);
 			const speeds = new Float32Array(count);
 			for (let i = 0; i < count; i++) {
@@ -206,7 +216,7 @@ export const ParticleMorph = ({
 				timer.update(timestamp);
 				const delta = Math.min(timer.getDelta(), 0.05);
 				const elapsed = timer.getElapsed();
-				const target = shapes[shapeRef.current % shapes.length];
+				const target = shapes[normalizeShapeIndex(shapeRef.current, shapes.length)];
 
 				if (reducedMotion) {
 					current.set(target);

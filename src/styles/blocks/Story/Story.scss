@@ -31,6 +31,9 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 		grid-template-rows: auto 1fr auto;
 		height: 100%;
 		padding-block: 96px 48px;
+		@media (orientation: landscape) {
+			padding-block: 1rem;
+		}
 	}
 
 	&__top {
@@ -136,7 +139,8 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 		letter-spacing: -0.04em;
 		color: transparent;
 		-webkit-text-stroke: 1px #3a3f4a;
-		background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 0%;
+		background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% /
+			100% 0%;
 		-webkit-background-clip: text;
 		background-clip: text;
 		opacity: 0;
@@ -221,7 +225,9 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 		&.is-active::before {
 			border-color: var(--accent);
 			background: var(--accent);
-			box-shadow: 0 0 0 6px rgba(47, 75, 255, 0.18), 0 0 18px rgba(47, 75, 255, 0.7);
+			box-shadow:
+				0 0 0 6px rgba(47, 75, 255, 0.18),
+				0 0 18px rgba(47, 75, 255, 0.7);
 		}
 
 		&.is-current {
