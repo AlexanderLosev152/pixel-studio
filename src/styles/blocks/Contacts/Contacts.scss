@@ -1,6 +1,11 @@
+@use '../../utils/media' as *;
+
 .contacts {
 	display: flex;
 	justify-content: space-between;
+	@include media($mobile) {
+		flex-direction: column;
+	}
 	&__items {
 		display: flex;
 		align-items: center;

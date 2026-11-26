@@ -10,7 +10,7 @@
 		border: 1px solid var(--line);
 		border-radius: 1rem;
 		background: var(--surface);
-		transition: border-color 0.2s;
+		transition: border-color 0.5s ease-in-out;
 		@include hover {
 			border-color: var(--accent);
 		}
